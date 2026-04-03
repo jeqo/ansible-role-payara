@@ -1,9 +1,10 @@
 ---
 #
-- debug:
-    msg: "{{ payara_url }} will be donwloaded in {{ payara_home }}"
+- name: Download payara
+  debug:
+    msg: "{{ payara_url }} will be downloaded in {{ payara_home }}"
 
-- name: install payara
+- name: Install payara
   unarchive:
     src: "{{ payara_url }}"
     dest: "{{ payara_base }}"
@@ -13,12 +14,11 @@
     group: "{{ payara_group }}"
   when: payara_distribution != 'micro'
 
-#- name: install payara micro
-#  get_url:
-#    src: "{{ payara_url }}"
-#    dest: "{{ payara_home }}"
-#    owner: "{{ ansible_user_id }}"
-#    copy: no
-#    creates: "{{ payara_home }}/bin/asadmin"
-#  become: yes
-#  when: payara_distribution == 'micro'
+- name: Install payara micro
+  get_url:
+    src: "{{ payara_url }}"
+    dest: "{{ payara_home }}/bin/payara-micro.jar"
+    owner: "{{ ansible_user_id }}"
+    copy: no
+    creates: "{{ payara_home }}/bin/payara-micro.jar"
+  when: payara_distribution == 'micro'
